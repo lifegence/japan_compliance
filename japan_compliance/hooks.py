@@ -12,6 +12,19 @@ app_license = "GPL-3.0-or-later"
 # Tax Template / Period Closing Voucher）に依存するため必須とする。
 required_apps = ["frappe/erpnext"]
 
+app_logo_url = "/assets/japan_compliance/images/logo.svg"
+app_home = "/desk/japan-compliance"
+
+add_to_apps_screen = [
+	{
+		"name": app_name,
+		"logo": app_logo_url,
+		"title": app_title,
+		"route": app_home,
+		"has_permission": "frappe.permissions.check_app_permission",
+	}
+]
+
 # --- 依存の向きに関する原則 -------------------------------------------------
 # japan_compliance は特定企業の固有アプリに依存しない。
 # 固有アプリから本アプリを参照するのは可。逆向きの依存を追加しないこと。
