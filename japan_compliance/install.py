@@ -27,6 +27,11 @@ def after_migrate():
 	from japan_compliance.jp_audit import permissions
 
 	permissions.setup()
+	# Desktop icons are generated when an app is installed; sites that installed this app before it had an
+	# icon get it here (idempotent, and only on sites whose desktop page is the icon grid).
+	from frappe.utils.install import create_desktop_icons_for_app
+
+	create_desktop_icons_for_app()
 
 
 def load_masters():
