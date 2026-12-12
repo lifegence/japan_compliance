@@ -17,7 +17,7 @@ ERPNext のインド税制対応で事実上の標準となっている
 | JP Form | JP-FORM | 日本式請求書・帳簿・財務帳票 | 対応 |
 | JP Close | JP-CLOSE | 月次・年次決算・期間ロック | 対応 |
 | JP Audit | JP-AUDIT | 監査証跡・訂正削除履歴 | 対応 |
-| （予定） | JP-EBOOK | 電子帳簿保存法・証憑管理 | 将来の版で対応予定 |
+| JP Ebook | JP-EBOOK | 電子帳簿保存法（電子取引データの保存・検索） | 対応（スキャナ保存は対象外。[docs/EBOOK.md](docs/EBOOK.md)） |
 | （予定） | JP-ASSET | 固定資産・減価償却（日本税法） | 将来の版で対応予定 |
 
 機能の一覧は [CHANGELOG.md](CHANGELOG.md) を参照。

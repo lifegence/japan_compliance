@@ -11,6 +11,8 @@ TRACKED_DOCTYPES = [
 	"Account", "Supplier", "Customer", "Company", "Sales Taxes and Charges Template", "Purchase Taxes and Charges Template",
 	# 権限設定と利用者のロール付与の変更（AUD-34）
 	"Custom DocPerm", "User", "Role",
+	# 電子取引データ（電子帳簿保存法の訂正・削除の履歴）
+	"JP Electronic Document",
 ]
 
 

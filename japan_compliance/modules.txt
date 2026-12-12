@@ -4,3 +4,4 @@ JP Invoice
 JP Form
 JP Close
 JP Audit
+JP Ebook

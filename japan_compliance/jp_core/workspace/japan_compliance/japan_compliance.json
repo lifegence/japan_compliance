@@ -1,7 +1,7 @@
 {
  "app": "japan_compliance",
  "charts": [],
- "content": "[{\"id\": \"jchead001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Japan Compliance</b></span>\", \"col\": 12}}, {\"id\": \"jcshort000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP General Ledger\", \"col\": 3}}, {\"id\": \"jcshort001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Journal Book\", \"col\": 3}}, {\"id\": \"jcshort002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Consumption Tax Summary\", \"col\": 3}}, {\"id\": \"jcshort003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Month Close\", \"col\": 3}}, {\"id\": \"jcshort004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Tax Settings\", \"col\": 3}}, {\"id\": \"jcspace001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"jccard000\", \"type\": \"card\", \"data\": {\"card_name\": \"Books\", \"col\": 4}}, {\"id\": \"jccard001\", \"type\": \"card\", \"data\": {\"card_name\": \"Invoices\", \"col\": 4}}, {\"id\": \"jccard002\", \"type\": \"card\", \"data\": {\"card_name\": \"Consumption Tax\", \"col\": 4}}, {\"id\": \"jccard003\", \"type\": \"card\", \"data\": {\"card_name\": \"Month Close\", \"col\": 4}}, {\"id\": \"jccard004\", \"type\": \"card\", \"data\": {\"card_name\": \"Audit\", \"col\": 4}}]",
+ "content": "[{\"id\": \"jchead001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Japan Compliance</b></span>\", \"col\": 12}}, {\"id\": \"jcshort000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP General Ledger\", \"col\": 3}}, {\"id\": \"jcshort001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Journal Book\", \"col\": 3}}, {\"id\": \"jcshort002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Consumption Tax Summary\", \"col\": 3}}, {\"id\": \"jcshort003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Month Close\", \"col\": 3}}, {\"id\": \"jcshort004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Tax Settings\", \"col\": 3}}, {\"id\": \"jcspace001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"jccard000\", \"type\": \"card\", \"data\": {\"card_name\": \"Books\", \"col\": 4}}, {\"id\": \"jccard001\", \"type\": \"card\", \"data\": {\"card_name\": \"Invoices\", \"col\": 4}}, {\"id\": \"jccard002\", \"type\": \"card\", \"data\": {\"card_name\": \"Consumption Tax\", \"col\": 4}}, {\"id\": \"jccard003\", \"type\": \"card\", \"data\": {\"card_name\": \"Month Close\", \"col\": 4}}, {\"id\": \"jccard004\", \"type\": \"card\", \"data\": {\"card_name\": \"Audit\", \"col\": 4}}, {\"id\": \"jccard005\", \"type\": \"card\", \"data\": {\"card_name\": \"Electronic Books\", \"col\": 4}}]",
  "creation": "2026-11-29 12:00:00",
  "custom_blocks": [],
  "docstatus": 0,
@@ -182,6 +182,34 @@
    "link_count": 0,
    "link_to": "JP Compliance Settings",
    "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Electronic Books",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Electronic Document",
+   "link_count": 0,
+   "link_to": "JP Electronic Document",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "JP Electronic Document Search",
+   "link_count": 0,
+   "link_to": "JP Electronic Document Search",
+   "link_type": "Report",
    "onboard": 0,
    "type": "Link"
   }

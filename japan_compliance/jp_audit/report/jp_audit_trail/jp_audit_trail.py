@@ -49,10 +49,13 @@ def rows_for(v):
 	rows = []
 	changed = payload.get("changed") or []
 	docstatus = next((c for c in changed if c[0] == "docstatus"), None)
-	if docstatus:
-		operation = {1: _("提出"), 2: _("取消")}.get(docstatus[2], _("状態の変更"))
+	if docstatus and docstatus[2] in (1, 2):
+		operation = {1: _("提出"), 2: _("取消")}[docstatus[2]]
 	elif payload.get("amended_from") or any(c[0] == "amended_from" for c in changed):
+		# 修正版は取消済の元の版と比べるため、状態（取消済→下書き）の変化も含まれる
 		operation = _("修正版の作成")
+	elif docstatus:
+		operation = _("状態の変更")
 	elif changed or payload.get("row_changed") or payload.get("added") or payload.get("removed"):
 		operation = _("保存（変更）")
 	else:
