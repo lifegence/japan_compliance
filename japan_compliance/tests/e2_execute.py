@@ -39,12 +39,20 @@ def find(doctype, did, field="remarks"):
 
 
 def cancel_on(doc, date):
-	"""取消日を指定して取り消す。Immutable Ledger が有効なら、反対仕訳はこの日付で計上される。"""
-	frappe.form_dict.posting_date = date
-	try:
+	"""取消日を指定して取り消す。Immutable Ledger が有効なら、反対仕訳はこの日付で計上される。
+
+	ERPNext 16.63 から反対仕訳の日付は取り消した日（getdate() の今日）になり、form_dict の posting_date は使われない。
+	そのため元帳の処理の「今日」だけを date に差し替えて取り消す（引数のある getdate はそのまま）。
+	"""
+	from unittest.mock import patch
+
+	from frappe.utils import getdate
+
+	def today_is(value=None, *args, **kwargs):
+		return getdate(value, *args, **kwargs) if value else getdate(date)
+
+	with patch("erpnext.accounts.general_ledger.getdate", side_effect=today_is):
 		doc.cancel()
-	finally:
-		frappe.form_dict.pop("posting_date", None)
 
 
 def amend(doc, date, remark, **changes):
