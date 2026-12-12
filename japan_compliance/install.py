@@ -93,6 +93,7 @@ def enforce_settings():
 PRINT_FORMATS = [
 	# (名前, DocType, テンプレート)
 	("適格請求書（JP）", "Sales Invoice", "qualified_invoice.html"),
+	("合計請求書（JP）", "JP Billing Statement", "billing_statement.html"),
 ]
 
 

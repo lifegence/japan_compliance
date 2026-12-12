@@ -1,0 +1,273 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:BS-{closing_date}-{#####}",
+ "naming_rule": "Expression",
+ "creation": "2026-12-12 18:00:00.000000",
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Billing Statement",
+ "module": "JP Invoice",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "track_changes": 1,
+ "title_field": "customer_name",
+ "search_fields": "customer,closing_date",
+ "sort_field": "closing_date",
+ "sort_order": "DESC",
+ "field_order": [
+  "company",
+  "customer",
+  "customer_name",
+  "closing_date",
+  "from_date",
+  "due_date",
+  "column_break_1",
+  "closing_method",
+  "currency",
+  "previous_statement",
+  "amended_from",
+  "section_amounts",
+  "previous_billed",
+  "payments",
+  "carry_over",
+  "column_break_2",
+  "current_net",
+  "current_tax",
+  "current_sales",
+  "current_billed",
+  "section_invoices",
+  "invoices",
+  "section_tax",
+  "tax_breakdown"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "得意先",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "得意先名",
+   "fetch_from": "customer.customer_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closing_date",
+   "fieldtype": "Date",
+   "label": "締め日",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "期間の開始",
+   "read_only": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "支払期限",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "closing_method",
+   "fieldtype": "Data",
+   "label": "まとめ方",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "通貨",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_statement",
+   "fieldtype": "Link",
+   "label": "前回の合計請求書",
+   "options": "JP Billing Statement",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "JP Billing Statement",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "section_amounts",
+   "fieldtype": "Section Break",
+   "label": "請求額"
+  },
+  {
+   "fieldname": "previous_billed",
+   "fieldtype": "Currency",
+   "label": "前回請求額",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "payments",
+   "fieldtype": "Currency",
+   "label": "入金額",
+   "read_only": 1,
+   "description": "期間中の入金・相殺（売掛金の減少のうち売上請求書以外）",
+   "options": "currency"
+  },
+  {
+   "fieldname": "carry_over",
+   "fieldtype": "Currency",
+   "label": "繰越額",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_net",
+   "fieldtype": "Currency",
+   "label": "今回売上額（税抜）",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "current_tax",
+   "fieldtype": "Currency",
+   "label": "消費税額",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "current_sales",
+   "fieldtype": "Currency",
+   "label": "今回売上額（税込）",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "current_billed",
+   "fieldtype": "Currency",
+   "label": "今回請求額",
+   "read_only": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "section_invoices",
+   "fieldtype": "Section Break",
+   "label": "売上請求書"
+  },
+  {
+   "fieldname": "invoices",
+   "fieldtype": "Table",
+   "label": "売上請求書",
+   "options": "JP Billing Statement Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_tax",
+   "fieldtype": "Section Break",
+   "label": "税率ごとの内訳"
+  },
+  {
+   "fieldname": "tax_breakdown",
+   "fieldtype": "Table",
+   "label": "税率ごとの内訳",
+   "options": "JP Tax Breakdown",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "states": [],
+ "index_web_pages_for_search": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0
+  }
+ ],
+ "description": "締め日ごとの合計請求書"
+}

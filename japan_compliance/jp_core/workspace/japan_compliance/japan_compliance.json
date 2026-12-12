@@ -57,7 +57,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Invoices",
-   "link_count": 2,
+   "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -77,6 +77,16 @@
    "label": "Purchase Invoice",
    "link_count": 0,
    "link_to": "Purchase Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Billing Statement",
+   "link_count": 0,
+   "link_to": "JP Billing Statement",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
