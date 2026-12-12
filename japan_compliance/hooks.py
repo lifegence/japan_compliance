@@ -59,6 +59,12 @@ jinja = {
     ]
 }
 
+# 請求書の画面から電子取引データを作る（電子帳簿保存法）
+doctype_js = {
+    "Sales Invoice": "public/js/electronic_document.js",
+    "Purchase Invoice": "public/js/electronic_document.js",
+}
+
 # 税額計算（伝票 × 税率区分ごとに1回の端数処理）を日本の方式に置き換える
 override_doctype_class = {
     "Sales Invoice": "japan_compliance.jp_tax.overrides.JPSalesInvoice",
@@ -86,7 +92,10 @@ doc_events = {
         "on_submit": "japan_compliance.jp_invoice.invoice.attach_invoice_copy",
         "before_cancel": "japan_compliance.jp_invoice.closing.deny_cancel_in_statement",
     },
-    "File": {"on_trash": "japan_compliance.jp_invoice.invoice.deny_invoice_copy_delete"},
+    "File": {"on_trash": [
+        "japan_compliance.jp_invoice.invoice.deny_invoice_copy_delete",
+        "japan_compliance.jp_ebook.doctype.jp_electronic_document.jp_electronic_document.deny_file_delete",
+    ]},
     "Purchase Invoice": {
         **_deny_submitted_delete,
         "before_validate": "japan_compliance.jp_close.close.amended_posting_date",

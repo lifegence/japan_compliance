@@ -1,0 +1,291 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:ED-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "creation": "2026-12-12 21:00:00.000000",
+ "modified": "2026-12-12 21:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Electronic Document",
+ "module": "JP Ebook",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "track_changes": 1,
+ "title_field": "party_name",
+ "search_fields": "party_name,transaction_date,amount,document_number",
+ "sort_field": "transaction_date",
+ "sort_order": "DESC",
+ "description": "電子取引データ（電子帳簿保存法）",
+ "field_order": [
+  "company",
+  "direction",
+  "document_type",
+  "document_number",
+  "status",
+  "column_break_1",
+  "transaction_date",
+  "amount",
+  "currency",
+  "section_party",
+  "party_type",
+  "party",
+  "column_break_2",
+  "party_name",
+  "section_file",
+  "file",
+  "file_hash",
+  "column_break_3",
+  "received_via",
+  "exchanged_on",
+  "section_reference",
+  "reference_doctype",
+  "column_break_4",
+  "reference_name",
+  "section_other",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "受領・発行",
+   "options": "受領\n発行",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Select",
+   "label": "書類の種類",
+   "options": "請求書\n領収書\n納品書\n見積書\n注文書\n契約書\nその他",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "document_number",
+   "fieldtype": "Data",
+   "label": "書類の番号",
+   "description": "請求書番号など、書類に書かれた番号"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "状態",
+   "options": "下書き\n提出済\n取消済",
+   "default": "下書き",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_standard_filter": 1,
+   "description": "提出・取消の記録を変更の履歴に残すための項目"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transaction_date",
+   "fieldtype": "Date",
+   "label": "取引年月日",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "書類に書かれた日付（請求日・発行日など）"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "取引金額",
+   "options": "currency",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "税込の合計額。金額のない書類は 0"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "通貨",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_party",
+   "fieldtype": "Section Break",
+   "label": "取引先"
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Select",
+   "label": "取引先の種類",
+   "options": "\nCustomer\nSupplier"
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "label": "取引先",
+   "options": "party_type"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "party_name",
+   "fieldtype": "Data",
+   "label": "取引先名",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "取引先マスタにない相手は名前を入れる"
+  },
+  {
+   "fieldname": "section_file",
+   "fieldtype": "Section Break",
+   "label": "データ"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "受け取った・送ったデータ",
+   "reqd": 1,
+   "description": "メールの添付ファイル・Web からダウンロードした PDF などを、受け取ったままの形で添付する"
+  },
+  {
+   "fieldname": "file_hash",
+   "fieldtype": "Data",
+   "label": "ハッシュ値（SHA-256）",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "保存したデータが後から変わっていないかを確かめるための値"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "received_via",
+   "fieldtype": "Select",
+   "label": "受け取り方・送り方",
+   "options": "メール\nWebサイト・クラウドサービス\nEDI\nその他"
+  },
+  {
+   "fieldname": "exchanged_on",
+   "fieldtype": "Date",
+   "label": "受領日・発行日",
+   "default": "Today"
+  },
+  {
+   "fieldname": "section_reference",
+   "fieldtype": "Section Break",
+   "label": "関連する伝票"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "伝票の種類",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "伝票",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "section_other",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "備考"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "JP Electronic Document",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "states": [],
+ "index_web_pages_for_search": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0
+  }
+ ],
+ "protect_attached_files": 1
+}
