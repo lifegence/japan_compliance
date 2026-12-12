@@ -1,0 +1,130 @@
+{#- 合計請求書（JP）：締め日ごとの合計請求書。前回請求額・入金額・繰越額・今回売上額・消費税額・今回請求額と、売上の明細 -#}
+{%- set company = frappe.get_doc("Company", doc.company) -%}
+{%- set honorific = frappe.db.get_value("Customer", doc.customer, "jp_honorific") or "御中" -%}
+{%- set address = frappe.db.get_value("Dynamic Link", {"link_doctype": "Company", "link_name": doc.company, "parenttype": "Address"}, "parent") -%}
+{%- set bank = frappe.db.get_value("Bank Account", {"company": doc.company, "is_company_account": 1, "is_default": 1}, ["bank", "branch_code", "bank_account_no", "account_name"], as_dict=1) -%}
+{%- set by_dn = doc.closing_method == "納品書から請求書を作る" -%}
+{%- set ns = namespace(reg="", reduced=False) -%}
+<style>
+	/* 同梱フォント：public/css/jp_print_fonts.css の @font-face をそのまま書き写す（フッターにも効かせるため） */
+	@font-face {
+		font-family: "LifegenceJP";
+		src: url("/assets/japan_compliance/fonts/LifegenceJP-Regular.ttf");
+		font-weight: normal;
+		font-style: normal;
+	}
+	@font-face {
+		font-family: "LifegenceJP";
+		src: url("/assets/japan_compliance/fonts/LifegenceJP-Bold.ttf");
+		font-weight: bold;
+		font-style: normal;
+	}
+	.jpinv, .jp-print-footer { font-family: "LifegenceJP", "Noto Sans CJK JP", "IPAexGothic", "Hiragino Sans", sans-serif; }
+	.jpinv { font-size: 9.5pt; color: #111; }
+	.jpinv h1 { text-align: center; font-size: 18pt; letter-spacing: 0.4em; margin: 0 0 4mm; }
+	.jpinv .sub { text-align: center; font-size: 10pt; margin-top: -2mm; margin-bottom: 4mm; }
+	.jpinv table { width: 100%; border-collapse: collapse; }
+	.jpinv .head td { vertical-align: top; }
+	.jpinv .to { font-size: 13pt; border-bottom: 1px solid #111; padding-bottom: 1mm; }
+	.jpinv .issuer { text-align: right; line-height: 1.6; }
+	.jpinv .total { font-size: 13pt; border: 1.5px solid #111; padding: 2mm 3mm; margin: 4mm 0; width: 60%; }
+	.jpinv .sum th, .jpinv .sum td { border: 1px solid #888; padding: 1.2mm 1.5mm; }
+	.jpinv .sum th { background: #eee; font-weight: normal; }
+	.jpinv .lines th, .jpinv .lines td, .jpinv .tax th, .jpinv .tax td { border: 1px solid #888; padding: 1.2mm 1.5mm; }
+	.jpinv .lines th, .jpinv .tax th { background: #eee; font-weight: normal; }
+	.jpinv .lines thead { display: table-header-group; }
+	.jpinv .lines tr { page-break-inside: avoid; }
+	.jpinv .r { text-align: right; white-space: nowrap; }
+	.jpinv .info td:first-child { white-space: nowrap; width: 32%; padding-right: 3mm; }
+	.jpinv .c { text-align: center; }
+	.jpinv .tax { width: 70%; margin-left: 30%; margin-top: 3mm; page-break-inside: avoid; }
+	.jpinv .note { font-size: 8.5pt; margin-top: 2mm; }
+	.jpinv .box { border: 1px solid #888; padding: 2mm; margin-top: 3mm; page-break-inside: avoid; }
+</style>
+<div class="jpinv">
+	<h1>請求書</h1>
+	<div class="sub">{{ jp_date(doc.closing_date) }} 締め</div>
+
+	<table class="head"><tr>
+		<td style="width:55%">
+			<div class="to">{{ doc.customer_name }} {{ honorific }}</div>
+			<table class="info" style="margin-top:3mm; width:95%">
+				<tr><td>請求書番号</td><td>{{ doc.name }}</td></tr>
+				<tr><td>締めの期間</td><td>{{ jp_date(doc.from_date) }} 〜 {{ jp_date(doc.closing_date) }}</td></tr>
+				{%- if doc.due_date %}<tr><td>お支払期限</td><td>{{ jp_date(doc.due_date) }}</td></tr>{% endif %}
+			</table>
+		</td>
+		<td class="issuer">
+			<div style="font-size:11pt"><b>{{ company.company_name }}</b></div>
+			{%- if address %}{% set a = frappe.get_doc("Address", address) %}<div>〒{{ a.pincode or "" }} {{ a.state or "" }}{{ a.city or "" }}{{ a.address_line1 or "" }}{{ a.address_line2 or "" }}</div>{% if a.phone %}<div>TEL {{ a.phone }}</div>{% endif %}{% endif %}
+			{%- for row in doc.invoices %}{% set r = frappe.db.get_value("Sales Invoice", row.sales_invoice, "jp_issuer_registration_number") %}{% if r and not ns.reg %}{% set ns.reg = r %}{% endif %}{% endfor %}
+			<div>登録番号 {{ ns.reg }}</div>
+		</td>
+	</tr></table>
+
+	<div class="total">今回ご請求額（税込）　<b>¥{{ jp_yen(doc.current_billed) }}</b></div>
+
+	<table class="sum">
+		<thead><tr><th>前回ご請求額</th><th>ご入金額</th><th>繰越額</th><th>今回お買上額（税抜）</th><th>消費税額</th><th>今回ご請求額</th></tr></thead>
+		<tbody><tr>
+			<td class="r">{{ jp_yen(doc.previous_billed) }}</td><td class="r">{{ jp_yen(doc.payments) }}</td><td class="r">{{ jp_yen(doc.carry_over) }}</td>
+			<td class="r">{{ jp_yen(doc.current_net) }}</td><td class="r">{{ jp_yen(doc.current_tax) }}</td><td class="r"><b>{{ jp_yen(doc.current_billed) }}</b></td>
+		</tr></tbody>
+	</table>
+
+	<table class="lines" style="margin-top:4mm">
+		<thead><tr>
+			<th style="width:11%">日付</th><th style="width:15%">伝票番号</th><th>品目</th><th style="width:7%">数量</th><th style="width:6%">単位</th>
+			<th style="width:11%">単価</th><th style="width:12%">金額（税抜）</th><th style="width:9%">税率</th>
+		</tr></thead>
+		<tbody>
+		{%- for row in doc.invoices %}
+			{%- set si = frappe.get_doc("Sales Invoice", row.sales_invoice) %}
+			{%- for item in si.items %}
+			{%- set dn_date = frappe.db.get_value("Delivery Note", item.delivery_note, "posting_date") if item.delivery_note else None %}
+			{%- if is_reduced(item) %}{% set ns.reduced = True %}{% endif %}
+			<tr>
+				<td class="c">{{ jp_date(dn_date or si.jp_transaction_date or si.posting_date) }}</td>
+				<td class="c">{{ item.delivery_note if (by_dn and item.delivery_note) else si.name }}</td>
+				<td>{{ item.item_name }}{% if is_reduced(item) %} ※{% endif %}</td>
+				<td class="r">{{ jp_yen(item.qty) if item.qty == item.qty|int else item.qty }}</td>
+				<td class="c">{{ item.uom or "" }}</td>
+				<td class="r">{{ jp_yen(item.rate) }}</td>
+				<td class="r">{{ jp_yen(item.net_amount) }}</td>
+				<td class="c" style="white-space:nowrap">
+					{%- set b = si.jp_tax_breakdown | selectattr("tax_category", "equalto", item.jp_tax_category) | first -%}
+					{{ jp_rate_label(b) if b else "" }}
+				</td>
+			</tr>
+			{%- endfor %}
+		{%- endfor %}
+		</tbody>
+	</table>
+
+	<table class="tax">
+		<thead><tr><th>税率区分</th><th>対象金額（税抜）</th><th>消費税額</th><th>税込金額</th></tr></thead>
+		<tbody>
+		{%- for row in doc.tax_breakdown %}
+			<tr>
+				<td class="c">{{ jp_rate_label(row) }}</td>
+				<td class="r">{{ jp_yen(row.net_amount) }}</td>
+				<td class="r">{{ jp_yen(row.posted_tax) if row.tax_rate else "—" }}</td>
+				<td class="r">{{ jp_yen(row.gross_amount) }}</td>
+			</tr>
+		{%- endfor %}
+		</tbody>
+	</table>
+
+	<div class="note">
+		{%- if ns.reduced %}※は軽減税率（8%）対象です。　{% endif -%}
+		{%- if by_dn %}消費税額は、締めの期間の売上を税率ごとに合計した金額に対して1回端数処理しています。
+		{%- else %}消費税額は売上請求書ごとに計算した額の合計です。適格請求書は、各売上請求書です。{% endif %}
+	</div>
+
+	{%- if bank %}
+	<div class="box">お振込先：{{ bank.bank }} {{ bank.branch_code or "" }}　口座番号 {{ bank.bank_account_no or "" }}　名義 {{ bank.account_name or "" }}</div>
+	{%- endif %}
+</div>
+<div id="footer-html" class="visible-pdf">
+	<div class="jp-print-footer" style="text-align:center; font-size:8pt;">{{ doc.name }}　<span class="page"></span> / <span class="topage"></span></div>
+</div>

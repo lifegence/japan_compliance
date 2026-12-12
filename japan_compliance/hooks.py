@@ -84,6 +84,7 @@ doc_events = {
         "before_validate": "japan_compliance.jp_close.close.amended_posting_date",
         "validate": "japan_compliance.jp_invoice.invoice.sales_invoice_validate",
         "on_submit": "japan_compliance.jp_invoice.invoice.attach_invoice_copy",
+        "before_cancel": "japan_compliance.jp_invoice.closing.deny_cancel_in_statement",
     },
     "File": {"on_trash": "japan_compliance.jp_invoice.invoice.deny_invoice_copy_delete"},
     "Purchase Invoice": {

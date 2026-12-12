@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "creation": "2026-12-12 18:00:00.000000",
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Billing Statement Invoice",
+ "module": "JP Invoice",
+ "engine": "InnoDB",
+ "istable": 1,
+ "editable_grid": 0,
+ "field_order": [
+  "sales_invoice",
+  "posting_date",
+  "is_return",
+  "invoice_docstatus",
+  "net_amount",
+  "tax_amount",
+  "grand_total"
+ ],
+ "fields": [
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "売上請求書",
+   "options": "Sales Invoice",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "計上日",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_return",
+   "fieldtype": "Check",
+   "label": "返品・値引",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "invoice_docstatus",
+   "fieldtype": "Int",
+   "label": "状態",
+   "hidden": 1
+  },
+  {
+   "fieldname": "net_amount",
+   "fieldtype": "Currency",
+   "label": "税抜金額",
+   "in_list_view": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "消費税額",
+   "in_list_view": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "label": "税込金額",
+   "in_list_view": 1,
+   "options": "Company:company:default_currency"
+  }
+ ],
+ "links": [],
+ "permissions": [],
+ "states": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "index_web_pages_for_search": 0
+}

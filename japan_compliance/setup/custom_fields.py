@@ -74,6 +74,18 @@ CUSTOM_FIELDS = {
 			description="T＋13桁", in_list_view=1),
 		dict(fieldname="jp_registration_status", fieldtype="Select", label="登録区分", options="不明\n登録\n非登録", default="不明",
 			insert_after="jp_registration_number", in_standard_filter=1),
+		# 締め日ごとの合計請求書（closing.py）
+		dict(fieldname="jp_closing_section", fieldtype="Section Break", label="請求の締め", insert_after="jp_registration_status", collapsible=1),
+		dict(fieldname="jp_closing_day", fieldtype="Select", label="締め日", options="\n5\n10\n15\n20\n25\n末", insert_after="jp_closing_section",
+			in_standard_filter=1, description="空欄は都度請求。締め日を入れると、締め処理で合計請求書を作る"),
+		dict(fieldname="jp_closing_method", fieldtype="Select", label="まとめ方", options="請求書をまとめる\n納品書から請求書を作る",
+			default="請求書をまとめる", insert_after="jp_closing_day", depends_on="jp_closing_day",
+			description="「納品書から請求書を作る」は、締めの期間の納品書を 1 枚の売上請求書にまとめ、消費税を締めごとに計算する"),
+		dict(fieldname="jp_closing_cb", fieldtype="Column Break", insert_after="jp_closing_method"),
+		dict(fieldname="jp_payment_month", fieldtype="Select", label="支払月", options="当月\n翌月\n翌々月\n3か月後", default="翌月",
+			insert_after="jp_closing_cb", depends_on="jp_closing_day"),
+		dict(fieldname="jp_payment_day", fieldtype="Select", label="支払日", options="5\n10\n15\n20\n25\n末", default="末",
+			insert_after="jp_payment_month", depends_on="jp_closing_day"),
 	],
 	"Supplier": [
 		dict(fieldname="jp_registration_number", fieldtype="Data", label="適格請求書発行事業者の登録番号", insert_after="supplier_group",
