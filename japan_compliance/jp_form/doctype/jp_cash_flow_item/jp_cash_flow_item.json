@@ -1,0 +1,148 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-13 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "title",
+  "category",
+  "amount",
+  "column_break_1",
+  "frequency",
+  "day_of_month",
+  "weekday",
+  "start_date",
+  "end_date",
+  "disabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "名称",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "例：家賃、給与、借入金の返済"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "区分",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "経常収入\n経常支出\n財務収入\n財務支出",
+   "description": "財務収入・財務支出は借入・返済など"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "1 回の金額",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "label": "頻度",
+   "reqd": 1,
+   "default": "毎月",
+   "in_list_view": 1,
+   "options": "毎月\n毎週\n毎年\n1 回だけ"
+  },
+  {
+   "fieldname": "day_of_month",
+   "fieldtype": "Int",
+   "label": "日（毎月・毎年）",
+   "default": 25,
+   "depends_on": "eval:['毎月','毎年'].includes(doc.frequency)",
+   "description": "月末より大きい日は月末にする。99 は月末"
+  },
+  {
+   "fieldname": "weekday",
+   "fieldtype": "Select",
+   "label": "曜日（毎週）",
+   "options": "月\n火\n水\n木\n金\n土\n日",
+   "default": "金",
+   "depends_on": "eval:doc.frequency=='毎週'"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "開始日",
+   "reqd": 1,
+   "description": "毎年は開始日の月、1 回だけは開始日"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "終了日"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "使わない"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Form",
+ "name": "JP Cash Flow Item",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "track_changes": 1
+}
