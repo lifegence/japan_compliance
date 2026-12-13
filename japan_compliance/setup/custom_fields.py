@@ -138,6 +138,41 @@ CUSTOM_FIELDS = {
 	],
 }
 
+# 固定資産の日本の税法による償却（jp_asset）。区分を入れた資産だけが日本の計算になる
+JP_ASSET_KINDS = "\n建物\n建物附属設備\n構築物\n機械及び装置\n船舶\n航空機\n車両及び運搬具\n工具\n器具及び備品\n無形固定資産\nその他"
+JP_TREATMENTS = "\n通常の償却\n一括償却資産（3年）\n少額減価償却資産（10万円未満）\n中小企業者等の少額減価償却資産（30万円未満）"
+
+
+def _asset_fields(insert_after, on_asset):
+	fetch = (lambda f: dict(fetch_from=f"asset_category.{f}", fetch_if_empty=1)) if on_asset else (lambda f: {})
+	rows = [
+		dict(fieldname="jp_asset_section", fieldtype="Section Break", label="日本の税法の償却", insert_after=insert_after,
+			collapsible=0 if on_asset else 1),
+		dict(fieldname="jp_tax_treatment", fieldtype="Select", label="税法上の区分", options=JP_TREATMENTS, insert_after="jp_asset_section",
+			description="空欄なら ERPNext 標準の償却。入れると、償却予定表を日本の税法で作る", **fetch("jp_tax_treatment")),
+		dict(fieldname="jp_asset_kind", fieldtype="Select", label="資産の種類（耐用年数表）", options=JP_ASSET_KINDS,
+			insert_after="jp_tax_treatment", **fetch("jp_asset_kind")),
+		dict(fieldname="jp_depreciation_method", fieldtype="Select", label="償却方法", options="\n定額法\n定率法",
+			insert_after="jp_asset_kind", depends_on="eval:doc.jp_tax_treatment=='通常の償却'", **fetch("jp_depreciation_method")),
+		dict(fieldname="jp_useful_life", fieldtype="Int", label="法定耐用年数", insert_after="jp_depreciation_method",
+			depends_on="eval:['通常の償却', '中小企業者等の少額減価償却資産（30万円未満）'].includes(doc.jp_tax_treatment)",
+			description="耐用年数省令の別表（2〜100 年）。30 万円未満の少額資産は償却資産の申告に使う",
+			**fetch("jp_useful_life")),
+		dict(fieldname="jp_asset_cb", fieldtype="Column Break", insert_after="jp_useful_life"),
+		dict(fieldname="jp_property_tax", fieldtype="Select", label="償却資産の申告", options="\n申告する\n申告しない",
+			insert_after="jp_asset_cb", description="空欄なら種類から決める（建物・無形固定資産・車両は申告しない）",
+			**fetch("jp_property_tax")),
+	]
+	if on_asset:
+		rows.append(dict(fieldname="jp_revised_cost", fieldtype="Currency", label="改定取得価額（移行時）", insert_after="jp_property_tax",
+			options="Company:company:default_currency", depends_on="eval:doc.jp_depreciation_method=='定率法' && doc.opening_accumulated_depreciation",
+			description="他のシステムから移した定率法の資産で、既に改定償却率に切り替わっているときだけ入れる"))
+	return rows
+
+
+CUSTOM_FIELDS["Asset Category"] = _asset_fields("non_depreciable_category", on_asset=False)
+CUSTOM_FIELDS["Asset"] = _asset_fields("calculate_depreciation", on_asset=True)
+
 
 def setup():
 	create_custom_fields(CUSTOM_FIELDS, update=True)
