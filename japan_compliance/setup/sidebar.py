@@ -11,7 +11,7 @@ import frappe
 SIDEBAR = "Financial Reports"
 SECTION = "Japan Reports"
 REPORTS = ["JP Journal Book", "JP General Ledger", "JP Consumption Tax Summary", "JP Consumption Tax Return",
-	"JP Statement of Changes in Equity", "JP Audit Trail", "JP Depreciation Limit", "JP Depreciable Assets Return"]
+	"JP Statement of Changes in Equity", "JP Cash Flow Plan", "JP Audit Trail", "JP Depreciation Limit", "JP Depreciable Assets Return"]
 
 
 def setup():
