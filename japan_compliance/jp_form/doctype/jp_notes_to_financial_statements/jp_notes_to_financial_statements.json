@@ -1,0 +1,273 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:JPNOTE-{fiscal_year}-{###}",
+ "creation": "2026-12-13 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "fiscal_year",
+  "column_break_1",
+  "issued_shares",
+  "treasury_shares",
+  "guide",
+  "going_concern_section",
+  "going_concern",
+  "accounting_policies_section",
+  "accounting_policies",
+  "policy_changes_section",
+  "policy_changes",
+  "balance_sheet_section",
+  "balance_sheet",
+  "income_statement_section",
+  "income_statement",
+  "equity_changes_section",
+  "equity_changes",
+  "tax_effect_section",
+  "tax_effect",
+  "leases_section",
+  "leases",
+  "financial_instruments_section",
+  "financial_instruments",
+  "related_parties_section",
+  "related_parties",
+  "per_share_section",
+  "per_share",
+  "subsequent_events_section",
+  "subsequent_events",
+  "other_notes_section",
+  "other_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "fiscal_year",
+   "fieldtype": "Link",
+   "label": "会計年度",
+   "options": "Fiscal Year",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "issued_shares",
+   "fieldtype": "Int",
+   "label": "期末の発行済株式の総数（普通株式）"
+  },
+  {
+   "fieldname": "treasury_shares",
+   "fieldtype": "Int",
+   "label": "期末の自己株式の数（普通株式）"
+  },
+  {
+   "fieldname": "guide",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted small'>会計監査人を置かない公開会社でない株式会社は、重要な会計方針・株主資本等変動計算書・その他の注記だけで足ります（会社計算規則 98 条 2 項）。「ひな形を入れる」で、帳簿と設定から分かる事項を入れます。［　］の部分は会社の実情に合わせて書き換えてください。該当のない注記は空欄のままにすると印刷されません。</p>"
+  },
+  {
+   "fieldname": "going_concern_section",
+   "fieldtype": "Section Break",
+   "label": "継続企業の前提に関する注記",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "going_concern",
+   "fieldtype": "Text Editor",
+   "label": "継続企業の前提に関する注記"
+  },
+  {
+   "fieldname": "accounting_policies_section",
+   "fieldtype": "Section Break",
+   "label": "重要な会計方針に係る事項に関する注記",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "accounting_policies",
+   "fieldtype": "Text Editor",
+   "label": "重要な会計方針に係る事項に関する注記"
+  },
+  {
+   "fieldname": "policy_changes_section",
+   "fieldtype": "Section Break",
+   "label": "会計方針の変更・表示方法の変更・会計上の見積りの変更・誤謬の訂正に関する注記",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "policy_changes",
+   "fieldtype": "Text Editor",
+   "label": "会計方針の変更・表示方法の変更・会計上の見積りの変更・誤謬の訂正に関する注記"
+  },
+  {
+   "fieldname": "balance_sheet_section",
+   "fieldtype": "Section Break",
+   "label": "貸借対照表に関する注記",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "balance_sheet",
+   "fieldtype": "Text Editor",
+   "label": "貸借対照表に関する注記"
+  },
+  {
+   "fieldname": "income_statement_section",
+   "fieldtype": "Section Break",
+   "label": "損益計算書に関する注記",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "income_statement",
+   "fieldtype": "Text Editor",
+   "label": "損益計算書に関する注記"
+  },
+  {
+   "fieldname": "equity_changes_section",
+   "fieldtype": "Section Break",
+   "label": "株主資本等変動計算書に関する注記",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "equity_changes",
+   "fieldtype": "Text Editor",
+   "label": "株主資本等変動計算書に関する注記"
+  },
+  {
+   "fieldname": "tax_effect_section",
+   "fieldtype": "Section Break",
+   "label": "税効果会計に関する注記",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "tax_effect",
+   "fieldtype": "Text Editor",
+   "label": "税効果会計に関する注記"
+  },
+  {
+   "fieldname": "leases_section",
+   "fieldtype": "Section Break",
+   "label": "リースにより使用する固定資産に関する注記",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "leases",
+   "fieldtype": "Text Editor",
+   "label": "リースにより使用する固定資産に関する注記"
+  },
+  {
+   "fieldname": "financial_instruments_section",
+   "fieldtype": "Section Break",
+   "label": "金融商品に関する注記",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "financial_instruments",
+   "fieldtype": "Text Editor",
+   "label": "金融商品に関する注記"
+  },
+  {
+   "fieldname": "related_parties_section",
+   "fieldtype": "Section Break",
+   "label": "関連当事者との取引に関する注記",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "related_parties",
+   "fieldtype": "Text Editor",
+   "label": "関連当事者との取引に関する注記"
+  },
+  {
+   "fieldname": "per_share_section",
+   "fieldtype": "Section Break",
+   "label": "一株当たり情報に関する注記",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "per_share",
+   "fieldtype": "Text Editor",
+   "label": "一株当たり情報に関する注記"
+  },
+  {
+   "fieldname": "subsequent_events_section",
+   "fieldtype": "Section Break",
+   "label": "重要な後発事象に関する注記",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "subsequent_events",
+   "fieldtype": "Text Editor",
+   "label": "重要な後発事象に関する注記"
+  },
+  {
+   "fieldname": "other_notes_section",
+   "fieldtype": "Section Break",
+   "label": "その他の注記",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "other_notes",
+   "fieldtype": "Text Editor",
+   "label": "その他の注記"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-13 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Form",
+ "name": "JP Notes to Financial Statements",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "export": 1,
+   "report": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "export": 1,
+   "report": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "print": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "fiscal_year",
+ "track_changes": 1
+}

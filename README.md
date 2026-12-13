@@ -14,7 +14,7 @@ ERPNext のインド税制対応で事実上の標準となっている
 | JP Core | JP-CORE | 日本式勘定科目・会計基盤 | 対応 |
 | JP Tax | JP-TAX | 消費税・税区分・端数処理 | 対応 |
 | JP Invoice | JP-INVOICE | インボイス制度・適格請求書 | 対応 |
-| JP Form | JP-FORM | 日本式請求書・帳簿・財務帳票 | 対応 |
+| JP Form | JP-FORM | 日本式請求書・帳簿・財務帳票・株主資本等変動計算書・個別注記表・消費税申告書のデータ | 対応（消費税申告は原則課税・全額控除のみ） |
 | JP Close | JP-CLOSE | 月次・年次決算・期間ロック | 対応 |
 | JP Audit | JP-AUDIT | 監査証跡・訂正削除履歴 | 対応 |
 | JP Ebook | JP-EBOOK | 電子帳簿保存法（電子取引データの保存・検索） | 対応（スキャナ保存は対象外。[docs/EBOOK.md](docs/EBOOK.md)） |

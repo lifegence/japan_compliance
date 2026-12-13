@@ -132,6 +132,12 @@ CUSTOM_FIELDS = {
 	"Journal Entry Account": [
 		dict(fieldname="jp_tax_category", fieldtype="Link", label="税区分", options="JP Tax Category", insert_after="account",
 			in_list_view=1, columns=2),
+		# 株主資本等変動計算書の変動事由（純資産の科目の明細だけで使う）
+		dict(fieldname="jp_equity_change_reason", fieldtype="Select", label="純資産の変動事由", insert_after="jp_tax_category",
+			options="\n新株の発行\n剰余金の配当\n剰余金の配当に伴う利益準備金の積立\n任意積立金の積立\n任意積立金の取崩\n"
+			"自己株式の取得\n自己株式の処分\n自己株式の消却\n資本金から剰余金への振替\n準備金から資本金への振替\n"
+			"資本剰余金から利益剰余金への振替\n株主資本以外の項目の当期変動額（純額）\nその他",
+			description="純資産の部の科目の明細に入れる（株主資本等変動計算書の行になる）"),
 	],
 	"Payment Entry Deduction": [
 		dict(fieldname="jp_tax_category", fieldtype="Link", label="税区分", options="JP Tax Category", insert_after="account"),
