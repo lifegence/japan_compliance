@@ -69,6 +69,8 @@ doctype_js = {
 override_doctype_class = {
     "Sales Invoice": "japan_compliance.jp_tax.overrides.JPSalesInvoice",
     "Purchase Invoice": "japan_compliance.jp_tax.overrides.JPPurchaseInvoice",
+    # 日本の税法の区分を入れた資産の償却予定表を、日本の計算で作る（jp_asset）
+    "Asset Depreciation Schedule": "japan_compliance.jp_asset.overrides.JPAssetDepreciationSchedule",
 }
 
 _deny_submitted_delete = {"on_trash": "japan_compliance.jp_audit.guards.deny_submitted_delete"}
@@ -114,6 +116,10 @@ doc_events = {
     },
     "Payment Entry": {**_deny_submitted_delete, "validate": "japan_compliance.jp_tax.journal.payment_entry_validate"},
     "Period Closing Voucher": _deny_submitted_delete,
+    "Asset": {
+        "before_validate": "japan_compliance.jp_asset.asset.before_validate",
+        "before_submit": "japan_compliance.jp_asset.asset.validate_sme_small_total",
+    },
 }
 
 scheduler_events = {

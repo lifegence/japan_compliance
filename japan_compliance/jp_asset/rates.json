@@ -1,0 +1,698 @@
+{
+"_source": "減価償却資産の耐用年数等に関する省令（昭和四十年大蔵省令第十五号）別表第七（旧定率法）・別表第八（定額法）・別表第十（平成24年4月1日以後取得の定率法）。e-Gov 法令 API から取得",
+"rates": {
+"2": {
+"straight": "0.500",
+"declining": "1.000",
+"revised": null,
+"guarantee": null,
+"old_declining": "0.684"
+},
+"3": {
+"straight": "0.334",
+"declining": "0.667",
+"revised": "1.000",
+"guarantee": "0.11089",
+"old_declining": "0.536"
+},
+"4": {
+"straight": "0.250",
+"declining": "0.500",
+"revised": "1.000",
+"guarantee": "0.12499",
+"old_declining": "0.438"
+},
+"5": {
+"straight": "0.200",
+"declining": "0.400",
+"revised": "0.500",
+"guarantee": "0.10800",
+"old_declining": "0.369"
+},
+"6": {
+"straight": "0.167",
+"declining": "0.333",
+"revised": "0.334",
+"guarantee": "0.09911",
+"old_declining": "0.319"
+},
+"7": {
+"straight": "0.143",
+"declining": "0.286",
+"revised": "0.334",
+"guarantee": "0.08680",
+"old_declining": "0.280"
+},
+"8": {
+"straight": "0.125",
+"declining": "0.250",
+"revised": "0.334",
+"guarantee": "0.07909",
+"old_declining": "0.250"
+},
+"9": {
+"straight": "0.112",
+"declining": "0.222",
+"revised": "0.250",
+"guarantee": "0.07126",
+"old_declining": "0.226"
+},
+"10": {
+"straight": "0.100",
+"declining": "0.200",
+"revised": "0.250",
+"guarantee": "0.06552",
+"old_declining": "0.206"
+},
+"11": {
+"straight": "0.091",
+"declining": "0.182",
+"revised": "0.200",
+"guarantee": "0.05992",
+"old_declining": "0.189"
+},
+"12": {
+"straight": "0.084",
+"declining": "0.167",
+"revised": "0.200",
+"guarantee": "0.05566",
+"old_declining": "0.175"
+},
+"13": {
+"straight": "0.077",
+"declining": "0.154",
+"revised": "0.167",
+"guarantee": "0.05180",
+"old_declining": "0.162"
+},
+"14": {
+"straight": "0.072",
+"declining": "0.143",
+"revised": "0.167",
+"guarantee": "0.04854",
+"old_declining": "0.152"
+},
+"15": {
+"straight": "0.067",
+"declining": "0.133",
+"revised": "0.143",
+"guarantee": "0.04565",
+"old_declining": "0.142"
+},
+"16": {
+"straight": "0.063",
+"declining": "0.125",
+"revised": "0.143",
+"guarantee": "0.04294",
+"old_declining": "0.134"
+},
+"17": {
+"straight": "0.059",
+"declining": "0.118",
+"revised": "0.125",
+"guarantee": "0.04038",
+"old_declining": "0.127"
+},
+"18": {
+"straight": "0.056",
+"declining": "0.111",
+"revised": "0.112",
+"guarantee": "0.03884",
+"old_declining": "0.120"
+},
+"19": {
+"straight": "0.053",
+"declining": "0.105",
+"revised": "0.112",
+"guarantee": "0.03693",
+"old_declining": "0.114"
+},
+"20": {
+"straight": "0.050",
+"declining": "0.100",
+"revised": "0.112",
+"guarantee": "0.03486",
+"old_declining": "0.109"
+},
+"21": {
+"straight": "0.048",
+"declining": "0.095",
+"revised": "0.100",
+"guarantee": "0.03335",
+"old_declining": "0.104"
+},
+"22": {
+"straight": "0.046",
+"declining": "0.091",
+"revised": "0.100",
+"guarantee": "0.03182",
+"old_declining": "0.099"
+},
+"23": {
+"straight": "0.044",
+"declining": "0.087",
+"revised": "0.091",
+"guarantee": "0.03052",
+"old_declining": "0.095"
+},
+"24": {
+"straight": "0.042",
+"declining": "0.083",
+"revised": "0.084",
+"guarantee": "0.02969",
+"old_declining": "0.092"
+},
+"25": {
+"straight": "0.040",
+"declining": "0.080",
+"revised": "0.084",
+"guarantee": "0.02841",
+"old_declining": "0.088"
+},
+"26": {
+"straight": "0.039",
+"declining": "0.077",
+"revised": "0.084",
+"guarantee": "0.02716",
+"old_declining": "0.085"
+},
+"27": {
+"straight": "0.038",
+"declining": "0.074",
+"revised": "0.077",
+"guarantee": "0.02624",
+"old_declining": "0.082"
+},
+"28": {
+"straight": "0.036",
+"declining": "0.071",
+"revised": "0.072",
+"guarantee": "0.02568",
+"old_declining": "0.079"
+},
+"29": {
+"straight": "0.035",
+"declining": "0.069",
+"revised": "0.072",
+"guarantee": "0.02463",
+"old_declining": "0.076"
+},
+"30": {
+"straight": "0.034",
+"declining": "0.067",
+"revised": "0.072",
+"guarantee": "0.02366",
+"old_declining": "0.074"
+},
+"31": {
+"straight": "0.033",
+"declining": "0.065",
+"revised": "0.067",
+"guarantee": "0.02286",
+"old_declining": "0.072"
+},
+"32": {
+"straight": "0.032",
+"declining": "0.063",
+"revised": "0.067",
+"guarantee": "0.02216",
+"old_declining": "0.069"
+},
+"33": {
+"straight": "0.031",
+"declining": "0.061",
+"revised": "0.063",
+"guarantee": "0.02161",
+"old_declining": "0.067"
+},
+"34": {
+"straight": "0.030",
+"declining": "0.059",
+"revised": "0.063",
+"guarantee": "0.02097",
+"old_declining": "0.066"
+},
+"35": {
+"straight": "0.029",
+"declining": "0.057",
+"revised": "0.059",
+"guarantee": "0.02051",
+"old_declining": "0.064"
+},
+"36": {
+"straight": "0.028",
+"declining": "0.056",
+"revised": "0.059",
+"guarantee": "0.01974",
+"old_declining": "0.062"
+},
+"37": {
+"straight": "0.028",
+"declining": "0.054",
+"revised": "0.056",
+"guarantee": "0.01950",
+"old_declining": "0.060"
+},
+"38": {
+"straight": "0.027",
+"declining": "0.053",
+"revised": "0.056",
+"guarantee": "0.01882",
+"old_declining": "0.059"
+},
+"39": {
+"straight": "0.026",
+"declining": "0.051",
+"revised": "0.053",
+"guarantee": "0.01860",
+"old_declining": "0.057"
+},
+"40": {
+"straight": "0.025",
+"declining": "0.050",
+"revised": "0.053",
+"guarantee": "0.01791",
+"old_declining": "0.056"
+},
+"41": {
+"straight": "0.025",
+"declining": "0.049",
+"revised": "0.050",
+"guarantee": "0.01741",
+"old_declining": "0.055"
+},
+"42": {
+"straight": "0.024",
+"declining": "0.048",
+"revised": "0.050",
+"guarantee": "0.01694",
+"old_declining": "0.053"
+},
+"43": {
+"straight": "0.024",
+"declining": "0.047",
+"revised": "0.048",
+"guarantee": "0.01664",
+"old_declining": "0.052"
+},
+"44": {
+"straight": "0.023",
+"declining": "0.045",
+"revised": "0.046",
+"guarantee": "0.01664",
+"old_declining": "0.051"
+},
+"45": {
+"straight": "0.023",
+"declining": "0.044",
+"revised": "0.046",
+"guarantee": "0.01634",
+"old_declining": "0.050"
+},
+"46": {
+"straight": "0.022",
+"declining": "0.043",
+"revised": "0.044",
+"guarantee": "0.01601",
+"old_declining": "0.049"
+},
+"47": {
+"straight": "0.022",
+"declining": "0.043",
+"revised": "0.044",
+"guarantee": "0.01532",
+"old_declining": "0.048"
+},
+"48": {
+"straight": "0.021",
+"declining": "0.042",
+"revised": "0.044",
+"guarantee": "0.01499",
+"old_declining": "0.047"
+},
+"49": {
+"straight": "0.021",
+"declining": "0.041",
+"revised": "0.042",
+"guarantee": "0.01475",
+"old_declining": "0.046"
+},
+"50": {
+"straight": "0.020",
+"declining": "0.040",
+"revised": "0.042",
+"guarantee": "0.01440",
+"old_declining": "0.045"
+},
+"51": {
+"straight": "0.020",
+"declining": "0.039",
+"revised": "0.040",
+"guarantee": "0.01422",
+"old_declining": "0.044"
+},
+"52": {
+"straight": "0.020",
+"declining": "0.038",
+"revised": "0.039",
+"guarantee": "0.01422",
+"old_declining": "0.043"
+},
+"53": {
+"straight": "0.019",
+"declining": "0.038",
+"revised": "0.039",
+"guarantee": "0.01370",
+"old_declining": "0.043"
+},
+"54": {
+"straight": "0.019",
+"declining": "0.037",
+"revised": "0.038",
+"guarantee": "0.01370",
+"old_declining": "0.042"
+},
+"55": {
+"straight": "0.019",
+"declining": "0.036",
+"revised": "0.038",
+"guarantee": "0.01337",
+"old_declining": "0.041"
+},
+"56": {
+"straight": "0.018",
+"declining": "0.036",
+"revised": "0.038",
+"guarantee": "0.01288",
+"old_declining": "0.040"
+},
+"57": {
+"straight": "0.018",
+"declining": "0.035",
+"revised": "0.036",
+"guarantee": "0.01281",
+"old_declining": "0.040"
+},
+"58": {
+"straight": "0.018",
+"declining": "0.034",
+"revised": "0.035",
+"guarantee": "0.01281",
+"old_declining": "0.039"
+},
+"59": {
+"straight": "0.017",
+"declining": "0.034",
+"revised": "0.035",
+"guarantee": "0.01240",
+"old_declining": "0.038"
+},
+"60": {
+"straight": "0.017",
+"declining": "0.033",
+"revised": "0.034",
+"guarantee": "0.01240",
+"old_declining": "0.038"
+},
+"61": {
+"straight": "0.017",
+"declining": "0.033",
+"revised": "0.034",
+"guarantee": "0.01201",
+"old_declining": "0.037"
+},
+"62": {
+"straight": "0.017",
+"declining": "0.032",
+"revised": "0.033",
+"guarantee": "0.01201",
+"old_declining": "0.036"
+},
+"63": {
+"straight": "0.016",
+"declining": "0.032",
+"revised": "0.033",
+"guarantee": "0.01165",
+"old_declining": "0.036"
+},
+"64": {
+"straight": "0.016",
+"declining": "0.031",
+"revised": "0.032",
+"guarantee": "0.01165",
+"old_declining": "0.035"
+},
+"65": {
+"straight": "0.016",
+"declining": "0.031",
+"revised": "0.032",
+"guarantee": "0.01130",
+"old_declining": "0.035"
+},
+"66": {
+"straight": "0.016",
+"declining": "0.030",
+"revised": "0.031",
+"guarantee": "0.01130",
+"old_declining": "0.034"
+},
+"67": {
+"straight": "0.015",
+"declining": "0.030",
+"revised": "0.031",
+"guarantee": "0.01097",
+"old_declining": "0.034"
+},
+"68": {
+"straight": "0.015",
+"declining": "0.029",
+"revised": "0.030",
+"guarantee": "0.01097",
+"old_declining": "0.033"
+},
+"69": {
+"straight": "0.015",
+"declining": "0.029",
+"revised": "0.030",
+"guarantee": "0.01065",
+"old_declining": "0.033"
+},
+"70": {
+"straight": "0.015",
+"declining": "0.029",
+"revised": "0.030",
+"guarantee": "0.01034",
+"old_declining": "0.032"
+},
+"71": {
+"straight": "0.015",
+"declining": "0.028",
+"revised": "0.029",
+"guarantee": "0.01034",
+"old_declining": "0.032"
+},
+"72": {
+"straight": "0.014",
+"declining": "0.028",
+"revised": "0.029",
+"guarantee": "0.01006",
+"old_declining": "0.032"
+},
+"73": {
+"straight": "0.014",
+"declining": "0.027",
+"revised": "0.027",
+"guarantee": "0.01063",
+"old_declining": "0.031"
+},
+"74": {
+"straight": "0.014",
+"declining": "0.027",
+"revised": "0.027",
+"guarantee": "0.01035",
+"old_declining": "0.031"
+},
+"75": {
+"straight": "0.014",
+"declining": "0.027",
+"revised": "0.027",
+"guarantee": "0.01007",
+"old_declining": "0.030"
+},
+"76": {
+"straight": "0.014",
+"declining": "0.026",
+"revised": "0.027",
+"guarantee": "0.00980",
+"old_declining": "0.030"
+},
+"77": {
+"straight": "0.013",
+"declining": "0.026",
+"revised": "0.027",
+"guarantee": "0.00954",
+"old_declining": "0.030"
+},
+"78": {
+"straight": "0.013",
+"declining": "0.026",
+"revised": "0.027",
+"guarantee": "0.00929",
+"old_declining": "0.029"
+},
+"79": {
+"straight": "0.013",
+"declining": "0.025",
+"revised": "0.026",
+"guarantee": "0.00929",
+"old_declining": "0.029"
+},
+"80": {
+"straight": "0.013",
+"declining": "0.025",
+"revised": "0.026",
+"guarantee": "0.00907",
+"old_declining": "0.028"
+},
+"81": {
+"straight": "0.013",
+"declining": "0.025",
+"revised": "0.026",
+"guarantee": "0.00884",
+"old_declining": "0.028"
+},
+"82": {
+"straight": "0.013",
+"declining": "0.024",
+"revised": "0.024",
+"guarantee": "0.00929",
+"old_declining": "0.028"
+},
+"83": {
+"straight": "0.013",
+"declining": "0.024",
+"revised": "0.024",
+"guarantee": "0.00907",
+"old_declining": "0.027"
+},
+"84": {
+"straight": "0.012",
+"declining": "0.024",
+"revised": "0.024",
+"guarantee": "0.00885",
+"old_declining": "0.027"
+},
+"85": {
+"straight": "0.012",
+"declining": "0.024",
+"revised": "0.024",
+"guarantee": "0.00864",
+"old_declining": "0.026"
+},
+"86": {
+"straight": "0.012",
+"declining": "0.023",
+"revised": "0.023",
+"guarantee": "0.00885",
+"old_declining": "0.026"
+},
+"87": {
+"straight": "0.012",
+"declining": "0.023",
+"revised": "0.023",
+"guarantee": "0.00864",
+"old_declining": "0.026"
+},
+"88": {
+"straight": "0.012",
+"declining": "0.023",
+"revised": "0.023",
+"guarantee": "0.00844",
+"old_declining": "0.026"
+},
+"89": {
+"straight": "0.012",
+"declining": "0.022",
+"revised": "0.022",
+"guarantee": "0.00863",
+"old_declining": "0.026"
+},
+"90": {
+"straight": "0.012",
+"declining": "0.022",
+"revised": "0.022",
+"guarantee": "0.00844",
+"old_declining": "0.025"
+},
+"91": {
+"straight": "0.011",
+"declining": "0.022",
+"revised": "0.022",
+"guarantee": "0.00825",
+"old_declining": "0.025"
+},
+"92": {
+"straight": "0.011",
+"declining": "0.022",
+"revised": "0.022",
+"guarantee": "0.00807",
+"old_declining": "0.025"
+},
+"93": {
+"straight": "0.011",
+"declining": "0.022",
+"revised": "0.022",
+"guarantee": "0.00790",
+"old_declining": "0.025"
+},
+"94": {
+"straight": "0.011",
+"declining": "0.021",
+"revised": "0.021",
+"guarantee": "0.00807",
+"old_declining": "0.024"
+},
+"95": {
+"straight": "0.011",
+"declining": "0.021",
+"revised": "0.021",
+"guarantee": "0.00790",
+"old_declining": "0.024"
+},
+"96": {
+"straight": "0.011",
+"declining": "0.021",
+"revised": "0.021",
+"guarantee": "0.00773",
+"old_declining": "0.024"
+},
+"97": {
+"straight": "0.011",
+"declining": "0.021",
+"revised": "0.021",
+"guarantee": "0.00757",
+"old_declining": "0.023"
+},
+"98": {
+"straight": "0.011",
+"declining": "0.020",
+"revised": "0.020",
+"guarantee": "0.00773",
+"old_declining": "0.023"
+},
+"99": {
+"straight": "0.011",
+"declining": "0.020",
+"revised": "0.020",
+"guarantee": "0.00757",
+"old_declining": "0.023"
+},
+"100": {
+"straight": "0.010",
+"declining": "0.020",
+"revised": "0.020",
+"guarantee": "0.00742",
+"old_declining": "0.023"
+}
+}
+}

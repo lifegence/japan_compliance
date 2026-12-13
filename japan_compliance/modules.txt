@@ -5,3 +5,4 @@ JP Form
 JP Close
 JP Audit
 JP Ebook
+JP Asset
