@@ -1,0 +1,22 @@
+{
+ "align_labels_right": 0,
+ "creation": "2026-12-13 16:00:00.000000",
+ "custom_format": 1,
+ "default_print_language": "ja",
+ "disabled": 0,
+ "doc_type": "JP Notes to Financial Statements",
+ "docstatus": 0,
+ "doctype": "Print Format",
+ "font_size": 0,
+ "html": "<style>\n.jp-notes h2 { text-align: center; font-size: 16pt; margin-bottom: 4mm; }\n.jp-notes .meta { text-align: right; margin-bottom: 6mm; }\n.jp-notes h3 { font-size: 11pt; margin: 5mm 0 2mm; }\n.jp-notes .body { font-size: 10pt; line-height: 1.7; }\n</style>\n<div class=\"jp-notes\">\n<h2>個別注記表</h2>\n{% set fy = frappe.get_doc(\"Fiscal Year\", doc.fiscal_year) %}\n<div class=\"meta\">{{ doc.company }}<br>自 {{ frappe.utils.formatdate(fy.year_start_date, \"yyyy年M月d日\") }}　至 {{ frappe.utils.formatdate(fy.year_end_date, \"yyyy年M月d日\") }}</div>\n{% set ns = namespace(n=0) %}\n{% for fn, label in [[\"going_concern\", \"継続企業の前提に関する注記\"], [\"accounting_policies\", \"重要な会計方針に係る事項に関する注記\"], [\"policy_changes\", \"会計方針の変更・表示方法の変更・会計上の見積りの変更・誤謬の訂正に関する注記\"], [\"balance_sheet\", \"貸借対照表に関する注記\"], [\"income_statement\", \"損益計算書に関する注記\"], [\"equity_changes\", \"株主資本等変動計算書に関する注記\"], [\"tax_effect\", \"税効果会計に関する注記\"], [\"leases\", \"リースにより使用する固定資産に関する注記\"], [\"financial_instruments\", \"金融商品に関する注記\"], [\"related_parties\", \"関連当事者との取引に関する注記\"], [\"per_share\", \"一株当たり情報に関する注記\"], [\"subsequent_events\", \"重要な後発事象に関する注記\"], [\"other_notes\", \"その他の注記\"]] %}\n{% if doc.get(fn) and frappe.utils.strip_html(doc.get(fn)).strip() %}\n{% set ns.n = ns.n + 1 %}\n<h3>{{ ns.n }}．{{ label }}</h3>\n<div class=\"body\">{{ doc.get(fn) }}</div>\n{% endif %}\n{% endfor %}\n</div>\n",
+ "modified": "2026-12-13 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Form",
+ "name": "JP Notes to Financial Statements",
+ "owner": "Administrator",
+ "print_format_builder": 0,
+ "print_format_type": "Jinja",
+ "raw_printing": 0,
+ "show_section_headings": 0,
+ "standard": "Yes"
+}
